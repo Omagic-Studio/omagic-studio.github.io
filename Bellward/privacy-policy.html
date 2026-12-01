@@ -96,22 +96,11 @@
   </style>
 </head>
 <body>
-  <!-- CHƯA ĐĂNG (30/11/2026). URL dự kiến: https://omagic-studio.github.io/Bellward/privacy-policy.html
-       (repo omagic-studio.github.io, thư mục Bellward/, cạnh index.html; người phụ trách web chép + push, agent không sửa repo web).
-       Khai theo SDK thật của bản build Android (proj.android/app/build.gradle dùng chung, Bellward không đặt offline_only):
-       AdMob + UMP + mediation Unity Ads, Liftoff (Vungle); quảng cáo: rewarded tuỳ chọn, interstitial khi rời màn kết quả,
-       banner ở World Map / Guild Hall / Guild Market / Settings (Content/data/ads.json, Core/Ads/AdsDirector).
-       Firebase: SDK Analytics + Crashlytics(+NDK) có trong APK; chỉ gửi được khi PO nộp google-services.json THẬT của
-       com.omagic.bellward vào Games/Bellward/proj.android/app/ (hiện chưa có -> Gradle dùng file giả, Firebase không gửi gì).
-       Analytics tắt tới khi có kết quả UMP (AnalyticsConsent.java), game không gửi sự kiện riêng; FCM tắt (auto-init false);
-       Remote Config có thư viện nhưng game không gọi -> không khai. PO quyết KHÔNG dùng Firebase thì xoá mục "Analytics and
-       Crash Reports" + câu Firebase ở đoạn mở đầu. Không IAP (MonetizationMgr kIapEnabled=false), không đăng nhập, không
-       bảng xếp hạng online. Settings có nút "Privacy options (consent)" khi UMP yêu cầu; chưa có link tới trang này trong game. -->
   <div class="hero">
     <div class="badge">Legal</div>
     <h1>Privacy Policy</h1>
     <div>Bellward Tower Defense Offline</div>
-    <div class="meta">Omagic Studio &nbsp;·&nbsp; Last updated: November 30, 2026</div>
+    <div class="meta">Omagic Studio &nbsp;·&nbsp; Last updated: December 1, 2026</div>
   </div>
   <div class="container">
     <div class="intro-card">
@@ -143,7 +132,7 @@
         <li><strong>Device identifiers</strong> – the Android advertising ID, Apple's IDFA (only if you allow tracking) and similar identifiers</li>
         <li><strong>Network and device information</strong> – IP address (used to estimate approximate location), device model, operating system, language</li>
         <li><strong>Ad interactions</strong> – which ads were shown, watched or tapped</li>
-        <li><strong>Diagnostics</strong> – ad loading performance and errors</li>
+        <li><strong>Diagnostics</strong> – ad and app performance, errors and crash logs. Google AdMob collects and shares this information for advertising, analytics and fraud prevention</li>
       </ul>
       <p>Ad partners that may serve ads through AdMob include Unity Ads and Liftoff (Vungle). Their use of data is
       governed by their own policies: <a href="https://policies.google.com/technologies/ads">Google</a>,
@@ -187,7 +176,6 @@
 
     <div class="section">
       <div class="section-header"><div class="section-icon">👶</div><h2>Children's Privacy</h2></div>
-      <!-- PO: chốt nhóm tuổi trên Play Console. Nếu chọn có trẻ dưới 13 thì phải viết lại mục này theo chính sách Families. -->
       <p>The Game is not directed at children under 13, and we do not knowingly collect personal information from
       children under 13. If you believe a child has provided us with personal information, please contact us and we
       will delete it.</p>
