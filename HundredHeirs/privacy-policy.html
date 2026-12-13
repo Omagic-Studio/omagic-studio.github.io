@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Hundred Heirs: Idle Life Sim</title>
+  <!--
+    Published URL (to be uploaded to the omagic-studio.github.io repo, folder HundredHeirs/):
+      https://omagic-studio.github.io/HundredHeirs/privacy-policy.html
+    Google Play developer account: Omagic Studio. Package: com.omagic.hundredheirs.
+
+    SDKs verified in code on 13/12/2026 (Android build; iOS not released, not covered here):
+      - Google AdMob (play-services-ads 25.5.0): proj.android/app/build.gradle:371;
+        real IDs in Games/HundredHeirs/proj.android/app/res/values/ad_units.xml (interstitial + rewarded;
+        banner unit exists but kBannerEnabled = false in Source/Modules/Ads/AdsDirector.h:20).
+      - Google UMP consent (user-messaging-platform 4.0.0): build.gradle:373; Settings button
+        "Privacy Options (UMP)" in Source/View/GameLayer.cpp settingsPopup().
+      - Mediation adapters Unity Ads + Mintegral: build.gradle:376-381 (shared by all games); GPP opt-out passed on
+        via MediationPrivacy.java (build.gradle:382-383).
+      - Firebase Analytics + Crashlytics (+NDK): build.gradle:58-59, 386-396; real google-services.json
+        (project omagic-casual). Analytics off until UMP result (AndroidManifest.xml:62-67).
+      - Local notifications only (POST_NOTIFICATIONS, Reminders.java / ReminderReceiver); no FCM push service
+        declared, firebase_messaging_auto_init_enabled = false (AndroidManifest.xml:61).
+      - Share image via Android share sheet (Share.java, FileProvider in AndroidManifest.xml:44-53).
+    NOT used by this game (not declared): in-app purchases (iap OFF), More Games / cross promo and
+      Play Install Referrer (suite OFF, no CrossPromo call in Source), Firebase Remote Config (library is in the
+      shared build but the game never calls RemoteConfig::init), Facebook SDK (OFF), Play Games, cloud save, location.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f2e6;
+      color: #374151;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #3e5a48 0%, #547660 45%, #c99a3a 100%);
+      color: #fff;
+      padding: 52px 24px 44px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 32px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 8px; }
+    .hero .meta { font-size: 13px; opacity: .8; margin-top: 6px; }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+
+    .intro-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07);
+      border-left: 4px solid #547660;
+      color: #4b5563;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07);
+    }
+    .section-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 16px; padding-bottom: 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .section-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+      background: #FBF4E2;
+    }
+    .section h2 { font-size: 16px; font-weight: 700; color: #563A28; }
+    .section h3 { font-size: 14px; font-weight: 600; color: #374151; margin: 18px 0 6px; }
+    .section p { color: #4b5563; margin-bottom: 10px; }
+    .section a { color: #3e5a48; }
+    .section ul { margin: 6px 0 10px 0; padding: 0; list-style: none; }
+    .section ul li {
+      display: flex; gap: 10px;
+      padding: 6px 0; color: #4b5563;
+      border-bottom: 1px solid #f9f9f9;
+    }
+    .section ul li:last-child { border-bottom: none; }
+    .section ul li::before { content: "›"; color: #547660; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .section ul li strong { color: #563A28; }
+
+    .contact-box {
+      background: linear-gradient(135deg, #FBF4E2, #F2E7CE);
+      border: 1px solid #E3CFA0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 8px;
+    }
+    .contact-box .name { font-weight: 700; font-size: 16px; color: #563A28; margin-bottom: 6px; }
+    .contact-box a { color: #3e5a48; text-decoration: none; font-weight: 500; }
+    .contact-box a:hover { text-decoration: underline; }
+
+    footer { text-align: center; font-size: 12px; color: #9ca3af; padding: 0 20px 40px; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="badge">Legal</div>
+    <h1>Privacy Policy</h1>
+    <div>Hundred Heirs: Idle Life Sim</div>
+    <div class="meta">Omagic Studio &nbsp;·&nbsp; Last updated: December 13, 2026</div>
+  </div>
+  <div class="container">
+    <div class="intro-card">
+      This Privacy Policy explains what information is collected when you play <strong>Hundred Heirs: Idle Life Sim</strong>
+      (the "Game"; the app name shown on your device is "Hundred Heirs"), a mobile game by Omagic Studio ("we", "us"),
+      published on Google Play by the developer account <strong>Omagic Studio</strong>. In short: the Game has no account
+      and does not ask for your name, email or contacts. Your family and progress are saved only on your device. The Game
+      shows ads from Google AdMob, and it uses Google Firebase to understand how the Game is used and to receive crash
+      reports. Details are below.
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">🌳</div><h2>Information the Game Stores on Your Device</h2></div>
+      <p>Your progress (your family, family tree, epitaphs, careers, businesses, Family Crest, heirlooms, home items,
+      daily tasks and records) and your settings (sound, music, return reminders, life scene length, partner preference,
+      tips seen) are saved in files on your device. They are never sent to us. The names in the Game are made up by the
+      Game; it does not ask for your real name. There is no cloud save: uninstalling the Game deletes them.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">📢</div><h2>Advertising</h2></div>
+      <p>The Game is free and shows ads provided by <strong>Google AdMob</strong>: occasional full-screen ads after you
+      choose an heir, and rewarded videos that are only shown when you choose to watch one (for example to double your
+      offline earnings, get extra Legacy Points, boost income with the TV sponsor break or see the odds with Ask Grandma).
+      The Game has no in-app purchases.</p>
+      <p>To deliver and measure ads, Google and the ad networks it works with may collect:</p>
+      <ul>
+        <li><strong>Device identifiers</strong> – the Android advertising ID and similar identifiers</li>
+        <li><strong>Network and device information</strong> – IP address (used to estimate approximate location), device model, operating system, language</li>
+        <li><strong>Ad interactions</strong> – which ads were shown, watched or tapped</li>
+        <li><strong>Diagnostics</strong> – ad loading performance and errors</li>
+      </ul>
+      <p>Ad partners that may serve ads through AdMob include Unity Ads and Mintegral. Their use of data is
+      governed by their own policies: <a href="https://policies.google.com/technologies/ads">Google</a>,
+      <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>,
+      <a href="https://www.mintegral.com/en/privacy/">Mintegral</a>.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">📊</div><h2>Analytics and Crash Reports</h2></div>
+      <p>The Game uses <strong>Google Firebase</strong>, a service provided by Google:</p>
+      <ul>
+        <li><strong>Firebase Analytics</strong> – how the Game is used (for example app opens, session length, screens
+        viewed), together with an app instance identifier, device model, operating system, language and approximate
+        location (country/region, estimated from the IP address). We use this only in aggregate to improve the Game.</li>
+        <li><strong>Firebase Crashlytics</strong> – when the Game crashes: the crash details, device model, operating
+        system and app version, and an installation identifier, so we can fix bugs.</li>
+      </ul>
+      <p>Firebase Analytics stays switched off until the Game has your choice from Google's consent form (where the form
+      applies), and it follows that choice. This data is not used to identify you and is not sold. See
+      <a href="https://firebase.google.com/support/privacy">Firebase privacy</a>.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">🔔</div><h2>Notifications</h2></div>
+      <p>The Game can remind you to come back (for example when your earnings are full or a family gift is waiting).
+      These reminders are scheduled on your device; they are not sent from a server and contain no personal data. On
+      Android 13 and later the Game asks for permission to show notifications. You can turn reminders off at any time
+      with <strong>Return Reminders</strong> in the Game's Settings, or in your device settings.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">📤</div><h2>Sharing</h2></div>
+      <p>If you tap <strong>Share</strong>, the Game creates a picture of your family tree or an epitaph on your device
+      and opens your device's share menu. Nothing is shared unless you pick an app and send it yourself, and the picture
+      is not sent to us.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">✅</div><h2>Your Choices and Consent</h2></div>
+      <p>If you are in the European Economic Area, the United Kingdom or Switzerland, the Game asks for your consent
+      (through Google's consent form) before personalized ads are shown. Where US state privacy laws apply, you can opt
+      out of the sale or sharing of your data in the same way. You can change your choice at any time with the
+      <strong>Privacy Options</strong> button in the Game's Settings (shown where these laws apply).</p>
+      <p>You can also reset or delete your advertising ID, or opt out of personalized ads, in your device settings
+      (Settings › Google › Ads, or Settings › Privacy › Ads).</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">👶</div><h2>Children's Privacy</h2></div>
+      <p>The Game is not directed at children under 13, and we do not knowingly collect personal information from
+      children under 13. If you believe a child has provided us with personal information, please contact us and we
+      will delete it.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">🔒</div><h2>Security and Retention</h2></div>
+      <p>We do not run servers that store your data. Information collected by Google (AdMob, Firebase) and its ad
+      partners is sent over encrypted connections and kept according to their policies.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">🗑️</div><h2>Deleting Your Data</h2></div>
+      <p>Uninstall the Game to delete everything it saved on your device. To ask about data held by ad partners, use the
+      links above or contact us and we will help, including deleting Firebase Analytics and Crashlytics data linked
+      to your installation.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">🔄</div><h2>Changes to This Policy</h2></div>
+      <p>We may update this policy. Changes are posted on this page with a new "Last updated" date.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header"><div class="section-icon">✉️</div><h2>Contact Us</h2></div>
+      <div class="contact-box">
+        <div class="name">Omagic Studio</div>
+        Email: <a href="mailto:omagicstudio.official@gmail.com">omagicstudio.official@gmail.com</a>
+      </div>
+    </div>
+
+  </div>
+  <footer>© 2026 Omagic Studio · All rights reserved</footer>
+</body>
+</html>
