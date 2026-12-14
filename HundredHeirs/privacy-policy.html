@@ -7,14 +7,15 @@
   <!--
     Published URL (to be uploaded to the omagic-studio.github.io repo, folder HundredHeirs/):
       https://omagic-studio.github.io/HundredHeirs/privacy-policy.html
-    Google Play developer account: Omagic Studio. Package: com.omagic.hundredheirs.
+    Developer: Omagic Studio, published on Google Play by the developer account FreeStyle18 (PO 14/12/2026).
+    Store name: "Hundred Heirs: Idle Life Sim" (store/listing-en-US.md). Package: com.omagic.hundredheirs.
 
     SDKs verified in code on 13/12/2026 (Android build; iOS not released, not covered here):
       - Google AdMob (play-services-ads 25.5.0): proj.android/app/build.gradle:371;
         real IDs in Games/HundredHeirs/proj.android/app/res/values/ad_units.xml (interstitial + rewarded;
         banner unit exists but kBannerEnabled = false in Source/Modules/Ads/AdsDirector.h:20).
       - Google UMP consent (user-messaging-platform 4.0.0): build.gradle:373; Settings button
-        "Privacy Options (UMP)" in Source/View/GameLayer.cpp settingsPopup().
+        "Ad privacy choices" in Source/View/GameLayer.cpp settingsPopup() (only when privacyOptionsRequired()).
       - Mediation adapters Unity Ads + Mintegral: build.gradle:376-381 (shared by all games); GPP opt-out passed on
         via MediationPrivacy.java (build.gradle:382-383).
       - Firebase Analytics + Crashlytics (+NDK): build.gradle:58-59, 386-396; real google-services.json
@@ -22,9 +23,11 @@
       - Local notifications only (POST_NOTIFICATIONS, Reminders.java / ReminderReceiver); no FCM push service
         declared, firebase_messaging_auto_init_enabled = false (AndroidManifest.xml:61).
       - Share image via Android share sheet (Share.java, FileProvider in AndroidManifest.xml:44-53).
-    NOT used by this game (not declared): in-app purchases (iap OFF), More Games / cross promo and
-      Play Install Referrer (suite OFF, no CrossPromo call in Source), Firebase Remote Config (library is in the
-      shared build but the game never calls RemoteConfig::init), Facebook SDK (OFF), Play Games, cloud save, location.
+      - More Games (BaseLib/CrossPromo, 14/12/2026): game.properties suite=ON; Settings button "More games";
+        crosspromo::initShared() in Source/GameClient.cpp (also starts Firebase Remote Config for the shared
+        more_games list); Play Install Referrer library added by suite=ON; <queries> limited to the listed packages.
+    NOT used by this game (not declared): in-app purchases (iap OFF), Facebook SDK (OFF), Play Games, cloud save,
+      location.
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -123,13 +126,14 @@
     <div class="badge">Legal</div>
     <h1>Privacy Policy</h1>
     <div>Hundred Heirs: Idle Life Sim</div>
-    <div class="meta">Omagic Studio &nbsp;·&nbsp; Last updated: December 13, 2026</div>
+    <div class="meta">Omagic Studio &nbsp;·&nbsp; Last updated: December 14, 2026</div>
   </div>
   <div class="container">
     <div class="intro-card">
       This Privacy Policy explains what information is collected when you play <strong>Hundred Heirs: Idle Life Sim</strong>
       (the "Game"; the app name shown on your device is "Hundred Heirs"), a mobile game by Omagic Studio ("we", "us"),
-      published on Google Play by the developer account <strong>Omagic Studio</strong>. In short: the Game has no account
+      published on Google Play by the developer account <strong>FreeStyle18</strong> (developer: Omagic Studio, FreeStyle18
+      on Google Play). In short: the Game has no account
       and does not ask for your name, email or contacts. Your family and progress are saved only on your device. The Game
       shows ads from Google AdMob, and it uses Google Firebase to understand how the Game is used and to receive crash
       reports. Details are below.
@@ -178,6 +182,16 @@
     </div>
 
     <div class="section">
+      <div class="section-header"><div class="section-icon">🧩</div><h2>Other Omagic Games</h2></div>
+      <p>On Android, Settings may show a list of other games published by Omagic (titles and icons loaded from our website).
+      Opening an entry takes you to Google Play, or opens the game if it is already installed. We record anonymous usage
+      statistics (for example, that the list was shown or tapped) through Firebase Analytics as described above, and Google
+      Play tells us when a game was installed from this list (install referrer). To know whether a listed Omagic game is
+      already installed, the Game checks only for the specific Omagic games it lists; it does not read the list of other
+      apps on your device.</p>
+    </div>
+
+    <div class="section">
       <div class="section-header"><div class="section-icon">🔔</div><h2>Notifications</h2></div>
       <p>The Game can remind you to come back (for example when your earnings are full or a family gift is waiting).
       These reminders are scheduled on your device; they are not sent from a server and contain no personal data. On
@@ -197,7 +211,7 @@
       <p>If you are in the European Economic Area, the United Kingdom or Switzerland, the Game asks for your consent
       (through Google's consent form) before personalized ads are shown. Where US state privacy laws apply, you can opt
       out of the sale or sharing of your data in the same way. You can change your choice at any time with the
-      <strong>Privacy Options</strong> button in the Game's Settings (shown where these laws apply).</p>
+      <strong>Ad privacy choices</strong> button in the Game's Settings (shown where these laws apply).</p>
       <p>You can also reset or delete your advertising ID, or opt out of personalized ads, in your device settings
       (Settings › Google › Ads, or Settings › Privacy › Ads).</p>
     </div>
@@ -230,7 +244,7 @@
     <div class="section">
       <div class="section-header"><div class="section-icon">✉️</div><h2>Contact Us</h2></div>
       <div class="contact-box">
-        <div class="name">Omagic Studio</div>
+        <div class="name">Omagic Studio (FreeStyle18 on Google Play)</div>
         Email: <a href="mailto:omagicstudio.official@gmail.com">omagicstudio.official@gmail.com</a>
       </div>
     </div>
