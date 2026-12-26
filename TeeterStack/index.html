@@ -1,55 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teeter Stack: Tower Roguelike</title>
-  <meta name="description" content="Physics tower stacking meets a roguelike card game: stack wobbly candy blocks, play cards and build the tallest cake tower. A mobile game by Omagic Studio." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Nunito', sans-serif; background: #fff6f9; color: #4a2236; line-height: 1.7; font-size: 16px; }
-    .hero { background: radial-gradient(circle at 50% 0%, #bfe6fb 0%, #f7c3d8 60%, #ef8fb5 100%);
-            text-align: center; padding: 64px 20px 56px; color: #4a2236; }
-    .hero img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 6px 24px rgba(0,0,0,.35); margin-bottom: 20px; }
-    .hero h1 { color: #4a2236; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 40px; letter-spacing: .3px; }
-    .hero .sub { color: #e0457f; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; font-size: 14px; margin-top: 4px; }
-    .hero p { max-width: 560px; margin: 18px auto 0; color: #5c3347; }
-    .container { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
-    h2 { font-family: 'Baloo 2', sans-serif; font-weight: 800; color: #4a2236; font-size: 22px; margin: 28px 0 12px; }
-    ul { list-style: none; }
-    li { background: #ffffff; border-left: 3px solid #e0457f; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
-    a { color: #e0457f; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-    .links a { background: #e0457f; color: #ffffff; font-weight: 800; text-decoration: none; padding: 10px 18px; border-radius: 10px; }
-    footer { text-align: center; font-size: 13px; color: #9a7686; padding: 0 16px 40px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stack tower roguelike: drop wobbly candy, play sweet cards, build a cake tower!">
+    <meta name="keywords" content="Teeter Stack, Puzzle, Stacking, Roguelike, Offline, Omagic Studio">
+    <meta name="author" content="Omagic Studio">
+    <meta name="theme-color" content="#fff6f9">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Teeter Stack: Tower Roguelike">
+    <meta property="og:description" content="Stack tower roguelike: drop wobbly candy, play sweet cards, build a cake tower!">
+    <meta property="og:url" content="https://omagic-studio.github.io/TeeterStack/">
+    <meta property="og:image" content="https://omagic-studio.github.io/TeeterStack/images/banner.webp">
+    <link rel="icon" href="images/icon.webp" type="image/webp">
+    <title>Teeter Stack: Tower Roguelike | Omagic Studio</title>
+    <style>
+        :root {
+            --bg: #fff6f9;
+            --card: #ffffff;
+            --line: #dbd3d7;
+            --accent: #e0457f;
+            --accent-2: #e0457f;
+            --text: #4a2236;
+            --muted: #6b4a5a;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+        header {
+            position: relative;
+            overflow: hidden;
+            padding: 64px 20px 72px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, #d9568c 0%, #a53a6d 55%, #74284f 100%);
+        }
+        header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("images/banner.webp") center / cover no-repeat;
+            filter: blur(14px) saturate(1.2);
+            transform: scale(1.15);
+            opacity: .45;
+        }
+        header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.25) 88%, var(--bg) 100%);
+        }
+        .hero { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+        .app-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 28px;
+            box-shadow: 0 14px 40px rgba(0,0,0,.45);
+        }
+        header { color: #fff; }
+        header h1 { margin: 22px auto 10px; font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.15; text-shadow: 0 3px 16px rgba(0,0,0,.4); }
+        header p { max-width: 680px; margin: 0 auto; font-size: 1.15rem; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+        .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+        .tags li {
+            padding: 4px 14px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 999px;
+            background: rgba(0,0,0,.25);
+            font-size: .85rem;
+            font-weight: 600;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 14px 26px;
+            border-radius: 12px;
+            color: #ffffff;
+            background: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(0,0,0,.35);
+            transition: transform .15s ease, filter .15s ease;
+        }
+        .btn:hover, .btn:focus-visible { transform: translateY(-2px); filter: brightness(1.1); }
+        .btn-soon { color: #fff; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.4); box-shadow: none; cursor: default; }
+        .btn-soon:hover { transform: none; filter: none; }
+        main { width: min(100% - 32px, 980px); margin: 8px auto 50px; }
+        .card {
+            margin: 20px 0;
+            padding: 26px 30px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--card);
+        }
+        h2 { margin: 0 0 14px; color: #4a2236; font-size: 1.45rem; }
+        p { margin: 0 0 12px; }
+        p:last-child { margin-bottom: 0; }
+        .gallery {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: min(46%, 240px);
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scroll-snap-type: x mandatory;
+            scrollbar-color: var(--line) transparent;
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            scroll-snap-align: start;
+        }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .feature {
+            display: flex;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(0,0,0,.03);
+            border: 1px solid var(--line);
+        }
+        .feature-icon {
+            flex: 0 0 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(0,0,0,.06);
+            font-size: 1.4rem;
+        }
+        .feature h3 { margin: 0 0 4px; font-size: 1.02rem; color: var(--accent-2); }
+        .feature p { margin: 0; color: var(--muted); font-size: .95rem; }
+        .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+        .steps li { position: relative; padding: 4px 0 4px 46px; counter-increment: step; }
+        .steps li + li { margin-top: 10px; }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #ffffff;
+            background: var(--accent);
+            font-weight: 700;
+        }
+        a { color: var(--accent-2); }
+        a:focus-visible, .btn:focus-visible { outline: 3px solid #e0457f; outline-offset: 4px; }
+        footer { padding: 0 20px 32px; text-align: center; color: var(--muted); font-size: .92rem; }
+        @media (max-width: 600px) {
+            header { padding: 48px 16px 56px; }
+            .app-icon { width: 104px; height: 104px; border-radius: 24px; }
+            .card { padding: 22px 18px; }
+            main { width: calc(100% - 32px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn { transition: none; }
+        }
+    </style>
 </head>
 <body>
-  <div class="hero">
-    <img src="icon.png" alt="Teeter Stack icon" />
-    <h1>Teeter Stack</h1>
-    <div class="sub">Tower Roguelike</div>
-    <p>Stack wobbly candy blocks on a cake, play sweet cards and win Grandma Nougat's
-    Candy Tower contest.</p>
-  </div>
-  <div class="container">
-    <h2>About the game</h2>
-    <ul>
-      <li>Drop candy blocks with real physics and stack them past the goal line. Towers lean, wobble and fall.</li>
-      <li>Roguelike runs of 9 rounds across 3 candy shops: buy candies, cards and toppings at the Candy Counter between rounds.</li>
-      <li>8 candy types, each with its own physics: heavy chocolate, slippery ice, sticky caramel, bouncy marshmallow and more.</li>
-      <li>Judge rounds with wind gusts, a rocking cake and slippery ice cubes.</li>
-      <li>Endless Tower and Daily Challenge modes, with best scores saved on your device.</li>
-      <li>Portrait, one-handed, offline play. Free, supported by ads.</li>
-    </ul>
-    <h2>Support</h2>
-    <p>Questions or feedback: <a href="mailto:omagicstudio.official@gmail.com">omagicstudio.official@gmail.com</a></p>
-    <div class="links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-    </div>
-  </div>
-  <footer>© 2026 Omagic Studio · All rights reserved</footer>
+    <header>
+        <div class="hero">
+            <img class="app-icon" src="images/icon.webp" width="256" height="256" alt="Teeter Stack app icon">
+            <h1>Teeter Stack</h1>
+            <p>Stack tower roguelike: drop wobbly candy, play sweet cards, build a cake tower!</p>
+            <ul class="tags"><li>Puzzle</li><li>Stacking</li><li>Roguelike</li><li>Offline</li></ul>
+            <span class="btn btn-soon" aria-disabled="true">Coming soon to Google Play</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="card" aria-labelledby="about">
+            <h2 id="about">About the Game</h2>
+            <p>Welcome to Grandma Nougat&#x27;s Candy Tower contest! Drop candy blocks onto a cake and stack them past the goal line. Every block has real physics: towers lean, wobble and topple, so every drop counts.</p>
+            <p>Plan your bag, play your cards and become this week&#x27;s Candy Tower champion.</p>
+        </section>
+
+        <section class="card" aria-labelledby="screens">
+            <h2 id="screens">Screenshots</h2>
+            <div class="gallery">
+            <img src="images/screenshot_1.webp" width="540" height="960" loading="lazy" alt="Stack a wobbly tower">
+            <img src="images/screenshot_2.webp" width="540" height="960" loading="lazy" alt="Reach the goal line">
+            <img src="images/screenshot_3.webp" width="540" height="960" loading="lazy" alt="Play sweet cards">
+            <img src="images/screenshot_4.webp" width="540" height="960" loading="lazy" alt="Beat the Cake Judges">
+            <img src="images/screenshot_5.webp" width="540" height="960" loading="lazy" alt="Candy Counter">
+            <img src="images/screenshot_6.webp" width="540" height="960" loading="lazy" alt="Earn Sugar, unlock more">
+            <img src="images/screenshot_7.webp" width="540" height="960" loading="lazy" alt="Fill the Recipe Book">
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="features">
+            <h2 id="features">Features</h2>
+            <div class="features">
+            <div class="feature"><span class="feature-icon" aria-hidden="true">🃏</span><div><h3>Roguelike runs</h3><p>9 rounds across 3 candy shops. Buy candies, cards and toppings at the Candy Counter between rounds.</p></div></div>
+            <div class="feature"><span class="feature-icon" aria-hidden="true">🍫</span><div><h3>8 candy types</h3><p>Heavy Chocolate, slippery Ice Cube, sticky Caramel, bouncy Marshmallow and more, each with its own physics.</p></div></div>
+            <div class="feature"><span class="feature-icon" aria-hidden="true">✨</span><div><h3>14 cards and 12 toppings</h3><p>Glue a block, freeze the wobble, shrink a piece, or take a lasting perk for the whole run.</p></div></div>
+            <div class="feature"><span class="feature-icon" aria-hidden="true">🌬️</span><div><h3>Judge rounds</h3><p>Gusts of wind, a rocking cake or slippery ice test your tower at the end of every shop.</p></div></div>
+            <div class="feature"><span class="feature-icon" aria-hidden="true">🏆</span><div><h3>More modes</h3><p>Endless Tower and a Daily Challenge with the same candy bag for everyone.</p></div></div>
+            <div class="feature"><span class="feature-icon" aria-hidden="true">📶</span><div><h3>Play your way</h3><p>One-handed and offline, with a reduce motion option. English, Tiếng Việt, Deutsch, Español and Português.</p></div></div>
+            </div>
+        </section>
+
+        <section class="card" aria-labelledby="how">
+            <h2 id="how">How to Play</h2>
+            <ol class="steps">
+                <li>Drag to move the falling candy, tap to rotate, swipe down to drop it fast.</li>
+                <li>Stack past the goal line and hold it steady for 3 seconds.</li>
+                <li>Bank your candy, or stack higher for a bigger bonus. A block that falls off costs a heart.</li>
+            </ol>
+        </section>
+
+        <section class="card" aria-labelledby="contact">
+            <h2 id="contact">Support &amp; Contact</h2>
+            <p>Questions, feedback or ideas? We would love to hear from you.</p>
+            <p>Email: <a href="mailto:omagicstudio.official@gmail.com">omagicstudio.official@gmail.com</a></p>
+        </section>
+
+        <section class="card" aria-labelledby="privacy">
+            <h2 id="privacy">Privacy Policy</h2>
+            <p>Learn how this app handles data by reading our Privacy Policy.</p>
+            <p><a href="https://omagic-studio.github.io/TeeterStack/privacy-policy.html" target="_blank" rel="noopener noreferrer">View Privacy Policy →</a></p>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 Omagic Studio. All rights reserved. · <a href="../">All games by Omagic Studio</a> · <a href="https://omagic-studio.github.io/TeeterStack/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a></footer>
 </body>
 </html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omagic Studio | Mobile games for Android</title>
+<meta name="description" content="Puzzles, card games, shooters and strategy for Android by Omagic Studio. Most of them play offline.">
+<meta name="author" content="Omagic Studio">
+<meta name="theme-color" content="#0b1a33">
+<link rel="canonical" href="https://omagic-studio.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Omagic Studio">
+<meta property="og:description" content="Puzzles, card games, shooters and strategy for Android by Omagic Studio. Most of them play offline.">
+<meta property="og:url" content="https://omagic-studio.github.io/">
+<meta property="og:image" content="https://omagic-studio.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Oxanium:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0b1a33; --deep: #081427; --panel: #13264a; --line: #274069;
+  --gold: #f2b56b; --plum: #b0307a; --text: #f3f1f7; --muted: #b4c0d6;
+  --cut: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--navy); color: var(--text); font: 1rem/1.55 Figtree, system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3, .brand, .get { font-family: Oxanium, system-ui, sans-serif; }
+.wrap { width: min(100% - 40px, 1180px); margin-inline: auto; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.brand img { width: 48px; height: 48px; }
+.top .mail { color: var(--muted); text-underline-offset: 4px; }
+.top .mail:hover { color: var(--text); }
+
+.intro { padding: clamp(28px, 6vw, 72px) 0 clamp(28px, 4vw, 48px); }
+h1 { margin: 0; max-width: 15ch; font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+.intro p { margin: 20px 0 0; max-width: 46ch; font-size: 1.15rem; color: var(--muted); }
+
+.wall { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); margin: 0; padding: 0; list-style: none; }
+.wall img { width: 100%; border-radius: 22%; transition: transform .18s ease; }
+.wall a { display: block; border-radius: 22%; }
+.wall a:hover img, .wall a:focus-visible img { transform: translateY(-6px); }
+
+.jump { position: sticky; top: 0; z-index: 5; margin-top: clamp(36px, 5vw, 64px); background: var(--deep); }
+.jump .wrap { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.jump a { flex: none; padding: 16px 14px; color: var(--muted); font-weight: 600; text-decoration: none; }
+.jump a:first-child { margin-left: -14px; }
+.jump a:hover { color: var(--gold); }
+
+section { padding-top: clamp(40px, 6vw, 72px); }
+h2 { margin: 0 0 22px; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.15; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.game { position: relative; display: flex; flex-direction: column; background: var(--panel);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.art { overflow: hidden; aspect-ratio: 1024 / 500; background: var(--line); }
+.art img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.game:hover .art img { transform: scale(1.04); }
+.icon { flex: none; width: 64px; height: 64px; border-radius: 15px; }
+.info { display: flex; gap: 14px; padding: 18px 18px 16px; flex: 1; }
+h3 { margin: 0; font-size: 1.22rem; line-height: 1.25; }
+h3 a { text-decoration: none; }
+h3 a:hover { color: var(--gold); }
+.info p { margin: 4px 0 0; color: var(--muted); }
+.get { align-self: flex-start; margin: 0 18px 20px; padding: 10px 18px; background: var(--gold); color: #23130a; font-weight: 700; text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
+.get:hover { background: #ffd09a; }
+.get:focus-visible { outline: 3px solid #23130a; outline-offset: -6px; }
+.game h3 a:focus-visible { outline-offset: 1px; }
+
+footer { margin-top: clamp(56px, 8vw, 96px); padding: 44px 0; background: var(--deep); color: var(--muted); }
+footer h2 { font-size: 1.4rem; margin-bottom: 8px; color: var(--text); }
+footer p { margin: 0 0 8px; max-width: 60ch; }
+footer a { color: var(--gold); }
+footer small { display: block; margin-top: 24px; }
+
+@media (max-width: 760px) { .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } .top .mail { font-size: .95rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="./"><img src="assets/logo.webp" width="320" height="320" alt="">Omagic Studio</a>
+    <a class="mail" href="#contact">Contact</a>
+  </div>
+  <div class="intro">
+    <h1>Small games, made with care.</h1>
+    <p>Puzzles, card games, shooters and strategy for Android. Most of them play offline, so they are ready whenever you are.</p>
+  </div>
+  <ul class="wall" aria-label="All games">
+      <li><a href="BombWar/" title="Bomb War"><img src="BombWar/images/icon.webp" width="256" height="256" alt="Bomb War"></a></li>
+      <li><a href="BridalBay/" title="Bridal Bay"><img src="BridalBay/images/icon.webp" width="256" height="256" alt="Bridal Bay"></a></li>
+      <li><a href="CardPortal/" title="Gin Rummy &amp; Rummy 500"><img src="CardPortal/images/icon.webp" width="256" height="256" alt="Gin Rummy &amp; Rummy 500"></a></li>
+      <li><a href="Bellward/" title="Gatebell"><img src="Bellward/images/icon.webp" width="256" height="256" alt="Gatebell"></a></li>
+      <li><a href="Billiards/" title="Cue Crown"><img src="Billiards/images/icon.webp" width="256" height="256" alt="Cue Crown"></a></li>
+      <li><a href="Hivebreaker/" title="Hivebreaker"><img src="Hivebreaker/images/icon.webp" width="256" height="256" alt="Hivebreaker"></a></li>
+      <li><a href="HushMouse/" title="Hush Thief"><img src="HushMouse/images/icon.webp" width="256" height="256" alt="Hush Thief"></a></li>
+      <li><a href="StarSiphon/" title="Star Siphon"><img src="StarSiphon/images/icon.webp" width="256" height="256" alt="Star Siphon"></a></li>
+      <li><a href="SpadesHearts/" title="Hearts &amp; Spades"><img src="SpadesHearts/images/icon.webp" width="256" height="256" alt="Hearts &amp; Spades"></a></li>
+      <li><a href="CubeFlow/" title="Cube Flow"><img src="CubeFlow/images/icon.webp" width="256" height="256" alt="Cube Flow"></a></li>
+      <li><a href="Moonkeep/" title="Moonkeep"><img src="Moonkeep/images/icon.webp" width="256" height="256" alt="Moonkeep"></a></li>
+      <li><a href="KyThanh2/" title="Xiangqi Offline"><img src="KyThanh2/images/icon.webp" width="256" height="256" alt="Xiangqi Offline"></a></li>
+      <li><a href="Propstorm/" title="Propstorm"><img src="Propstorm/images/icon.webp" width="256" height="256" alt="Propstorm"></a></li>
+      <li><a href="KnotGallery/" title="Knot Gallery"><img src="KnotGallery/images/icon.webp" width="256" height="256" alt="Knot Gallery"></a></li>
+      <li><a href="Wickkeeper/" title="Wickkeeper"><img src="Wickkeeper/images/icon.webp" width="256" height="256" alt="Wickkeeper"></a></li>
+      <li><a href="EuchrePinochle/" title="Euchre &amp; Pinochle"><img src="EuchrePinochle/images/icon.webp" width="256" height="256" alt="Euchre &amp; Pinochle"></a></li>
+      <li><a href="FrostboundSlime/" title="Ice Slime"><img src="FrostboundSlime/images/icon.webp" width="256" height="256" alt="Ice Slime"></a></li>
+      <li><a href="BalloonWar/" title="Balloon War"><img src="BalloonWar/images/icon.webp" width="256" height="256" alt="Balloon War"></a></li>
+      <li><a href="Siegeweave/" title="Siegeweave"><img src="Siegeweave/images/icon.webp" width="256" height="256" alt="Siegeweave"></a></li>
+      <li><a href="KyThanh/" title="KyThanh"><img src="KyThanh/images/icon.webp" width="256" height="256" alt="KyThanh"></a></li>
+      <li><a href="Stackwise/" title="Stackwise"><img src="Stackwise/images/icon.webp" width="256" height="256" alt="Stackwise"></a></li>
+      <li><a href="BidWhist/" title="Bid Whist &amp; Whist"><img src="BidWhist/images/icon.webp" width="256" height="256" alt="Bid Whist &amp; Whist"></a></li>
+      <li><a href="Ballforge/" title="Ballforge"><img src="Ballforge/images/icon.webp" width="256" height="256" alt="Ballforge"></a></li>
+      <li><a href="Line98/" title="Line 98"><img src="Line98/images/icon.webp" width="256" height="256" alt="Line 98"></a></li>
+      <li><a href="Bibum/" title="BiBum"><img src="Bibum/images/icon.webp" width="256" height="256" alt="BiBum"></a></li>
+      <li><a href="HundredHeirs/" title="Hundred Heirs"><img src="HundredHeirs/images/icon.webp" width="256" height="256" alt="Hundred Heirs"></a></li>
+      <li><a href="Rollhouse/" title="Rollhouse"><img src="Rollhouse/images/icon.webp" width="256" height="256" alt="Rollhouse"></a></li>
+      <li><a href="Schafkopf/" title="Schafkopf"><img src="Schafkopf/images/icon.webp" width="256" height="256" alt="Schafkopf"></a></li>
+      <li><a href="Wordfolk/" title="Wordfolk"><img src="Wordfolk/images/icon.webp" width="256" height="256" alt="Wordfolk"></a></li>
+      <li><a href="DinoEggs/" title="Dino Eggs"><img src="DinoEggs/images/icon.webp" width="256" height="256" alt="Dino Eggs"></a></li>
+  </ul>
+</header>
+<nav class="jump" aria-label="Game types"><div class="wrap"><a href="#puzzle">Puzzle</a><a href="#action">Arcade &amp; action</a><a href="#strategy">Strategy &amp; simulation</a><a href="#cards">Card games</a><a href="#board">Board, dice &amp; billiards</a></div></nav>
+<main class="wrap">
+    <section id="puzzle" aria-labelledby="h-puzzle">
+      <h2 id="h-puzzle">Puzzle</h2>
+      <div class="grid">
+        <article class="game">
+          <a class="art" href="BridalBay/" tabindex="-1" aria-hidden="true"><img src="BridalBay/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="BridalBay/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="BridalBay/">Bridal Bay</a></h3>
+              <p>Merge lace, roses and rings to save four weddings.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.bridalbay" target="_blank" rel="noopener noreferrer" aria-label="Bridal Bay on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="HushMouse/" tabindex="-1" aria-hidden="true"><img src="HushMouse/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="HushMouse/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="HushMouse/">Hush Thief</a></h3>
+              <p>Sneak past the guards, put them to sleep, steal the loot.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.hushmouse" target="_blank" rel="noopener noreferrer" aria-label="Hush Thief on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="CubeFlow/" tabindex="-1" aria-hidden="true"><img src="CubeFlow/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="CubeFlow/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="CubeFlow/">Cube Flow</a></h3>
+              <p>Solve 2x2 and 3x3 cubes in just a few turns.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.cubeflow" target="_blank" rel="noopener noreferrer" aria-label="Cube Flow on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="KnotGallery/" tabindex="-1" aria-hidden="true"><img src="KnotGallery/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="KnotGallery/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="KnotGallery/">Knot Gallery</a></h3>
+              <p>Pull out the cords, fill the hoops, reveal folk art.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.knotgallery" target="_blank" rel="noopener noreferrer" aria-label="Knot Gallery on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="FrostboundSlime/" tabindex="-1" aria-hidden="true"><img src="FrostboundSlime/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="FrostboundSlime/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="FrostboundSlime/">Ice Slime</a></h3>
+              <p>Slide a squishy slime across the ice to free kittens.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.frostboundslime" target="_blank" rel="noopener noreferrer" aria-label="Ice Slime on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Stackwise/" tabindex="-1" aria-hidden="true"><img src="Stackwise/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Stackwise/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Stackwise/">Stackwise</a></h3>
+              <p>Falling blocks with four modes and five themes.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.stackwise" target="_blank" rel="noopener noreferrer" aria-label="Stackwise on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Line98/" tabindex="-1" aria-hidden="true"><img src="Line98/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Line98/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Line98/">Line 98</a></h3>
+              <p>The classic color ball puzzle on a 9×9 board.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.line98" target="_blank" rel="noopener noreferrer" aria-label="Line 98 on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Wordfolk/" tabindex="-1" aria-hidden="true"><img src="Wordfolk/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Wordfolk/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Wordfolk/">Wordfolk</a></h3>
+              <p>Solitaire where the cards are words. 1,000 levels.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.wordkin" target="_blank" rel="noopener noreferrer" aria-label="Wordfolk on Google Play">Google Play</a>
+        </article>
+      </div>
+    </section>
+    <section id="action" aria-labelledby="h-action">
+      <h2 id="h-action">Arcade &amp; action</h2>
+      <div class="grid">
+        <article class="game">
+          <a class="art" href="BombWar/" tabindex="-1" aria-hidden="true"><img src="BombWar/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="BombWar/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="BombWar/">Bomb War</a></h3>
+              <p>Drop bombs, blast the maze, beat giant bosses.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.bombwar" target="_blank" rel="noopener noreferrer" aria-label="Bomb War on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Hivebreaker/" tabindex="-1" aria-hidden="true"><img src="Hivebreaker/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Hivebreaker/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Hivebreaker/">Hivebreaker</a></h3>
+              <p>Break insect hives with ten ships and epic bosses.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.hivebreaker" target="_blank" rel="noopener noreferrer" aria-label="Hivebreaker on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="StarSiphon/" tabindex="-1" aria-hidden="true"><img src="StarSiphon/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="StarSiphon/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="StarSiphon/">Star Siphon</a></h3>
+              <p>Graze bullets, charge up and fire them back.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.starsiphon" target="_blank" rel="noopener noreferrer" aria-label="Star Siphon on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Propstorm/" tabindex="-1" aria-hidden="true"><img src="Propstorm/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Propstorm/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Propstorm/">Propstorm</a></h3>
+              <p>Fly 100 stages through storms of bullets.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.propstorm" target="_blank" rel="noopener noreferrer" aria-label="Propstorm on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Wickkeeper/" tabindex="-1" aria-hidden="true"><img src="Wickkeeper/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Wickkeeper/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Wickkeeper/">Wickkeeper</a></h3>
+              <p>Hold back the ghosts with one small lantern.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.wickkeeper" target="_blank" rel="noopener noreferrer" aria-label="Wickkeeper on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="BalloonWar/" tabindex="-1" aria-hidden="true"><img src="BalloonWar/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="BalloonWar/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="BalloonWar/">Balloon War</a></h3>
+              <p>Flap through ten sky zones on a red balloon.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.balloonwar" target="_blank" rel="noopener noreferrer" aria-label="Balloon War on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Ballforge/" tabindex="-1" aria-hidden="true"><img src="Ballforge/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Ballforge/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Ballforge/">Ballforge</a></h3>
+              <p>Bounce glowing ore through the abyss.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.ballforge" target="_blank" rel="noopener noreferrer" aria-label="Ballforge on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Bibum/" tabindex="-1" aria-hidden="true"><img src="Bibum/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Bibum/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Bibum/">BiBum</a></h3>
+              <p>Break bricks and rescue frozen pets.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.bibum.pawball" target="_blank" rel="noopener noreferrer" aria-label="BiBum on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="DinoEggs/" tabindex="-1" aria-hidden="true"><img src="DinoEggs/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="DinoEggs/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="DinoEggs/">Dino Eggs</a></h3>
+              <p>A bubble shooter with dinosaur eggs.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.dinoeggs" target="_blank" rel="noopener noreferrer" aria-label="Dino Eggs on Google Play">Google Play</a>
+        </article>
+      </div>
+    </section>
+    <section id="strategy" aria-labelledby="h-strategy">
+      <h2 id="h-strategy">Strategy &amp; simulation</h2>
+      <div class="grid">
+        <article class="game">
+          <a class="art" href="Bellward/" tabindex="-1" aria-hidden="true"><img src="Bellward/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Bellward/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Bellward/">Gatebell</a></h3>
+              <p>Link your towers and ring the Great Bell.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.bellward" target="_blank" rel="noopener noreferrer" aria-label="Gatebell on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Moonkeep/" tabindex="-1" aria-hidden="true"><img src="Moonkeep/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Moonkeep/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Moonkeep/">Moonkeep</a></h3>
+              <p>Build by day, merge towers, survive the night.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.mergetowers" target="_blank" rel="noopener noreferrer" aria-label="Moonkeep on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Siegeweave/" tabindex="-1" aria-hidden="true"><img src="Siegeweave/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Siegeweave/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Siegeweave/">Siegeweave</a></h3>
+              <p>Wall the road and march on the enemy Core.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.siegeweave" target="_blank" rel="noopener noreferrer" aria-label="Siegeweave on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="HundredHeirs/" tabindex="-1" aria-hidden="true"><img src="HundredHeirs/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="HundredHeirs/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="HundredHeirs/">Hundred Heirs</a></h3>
+              <p>One family, 100 generations, every choice inherited.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.hundredheirs" target="_blank" rel="noopener noreferrer" aria-label="Hundred Heirs on Google Play">Google Play</a>
+        </article>
+      </div>
+    </section>
+    <section id="cards" aria-labelledby="h-cards">
+      <h2 id="h-cards">Card games</h2>
+      <div class="grid">
+        <article class="game">
+          <a class="art" href="CardPortal/" tabindex="-1" aria-hidden="true"><img src="CardPortal/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="CardPortal/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="CardPortal/">Gin Rummy &amp; Rummy 500</a></h3>
+              <p>Gin Rummy and Rummy 500 with big, clear cards.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.cardportal" target="_blank" rel="noopener noreferrer" aria-label="Gin Rummy &amp; Rummy 500 on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="SpadesHearts/" tabindex="-1" aria-hidden="true"><img src="SpadesHearts/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="SpadesHearts/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="SpadesHearts/">Hearts &amp; Spades</a></h3>
+              <p>Dodge the Queen of Spades, or bid with a partner.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.spades.hearts" target="_blank" rel="noopener noreferrer" aria-label="Hearts &amp; Spades on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="EuchrePinochle/" tabindex="-1" aria-hidden="true"><img src="EuchrePinochle/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="EuchrePinochle/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="EuchrePinochle/">Euchre &amp; Pinochle</a></h3>
+              <p>Two partnership classics with your house rules.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.euchre.pinochle" target="_blank" rel="noopener noreferrer" aria-label="Euchre &amp; Pinochle on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="BidWhist/" tabindex="-1" aria-hidden="true"><img src="BidWhist/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="BidWhist/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="BidWhist/">Bid Whist &amp; Whist</a></h3>
+              <p>Uptown, Downtown or No Trump, with a steady partner.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.bidwhist.whist" target="_blank" rel="noopener noreferrer" aria-label="Bid Whist &amp; Whist on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Schafkopf/" tabindex="-1" aria-hidden="true"><img src="Schafkopf/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Schafkopf/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Schafkopf/">Schafkopf</a></h3>
+              <p>Bavarian Schafkopf with its own deck.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.schafkopf" target="_blank" rel="noopener noreferrer" aria-label="Schafkopf on Google Play">Google Play</a>
+        </article>
+      </div>
+    </section>
+    <section id="board" aria-labelledby="h-board">
+      <h2 id="h-board">Board, dice &amp; billiards</h2>
+      <div class="grid">
+        <article class="game">
+          <a class="art" href="Billiards/" tabindex="-1" aria-hidden="true"><img src="Billiards/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Billiards/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Billiards/">Cue Crown</a></h3>
+              <p>Pool, snooker and carom on a World Tour.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.lamplightbilliards" target="_blank" rel="noopener noreferrer" aria-label="Cue Crown on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="KyThanh2/" tabindex="-1" aria-hidden="true"><img src="KyThanh2/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="KyThanh2/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="KyThanh2/">Xiangqi Offline</a></h3>
+              <p>Xiangqi, hidden pieces and 789 endgames, with hints.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.cotuong.omagic" target="_blank" rel="noopener noreferrer" aria-label="Xiangqi Offline on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="KyThanh/" tabindex="-1" aria-hidden="true"><img src="KyThanh/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="KyThanh/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="KyThanh/">KyThanh</a></h3>
+              <p>Chinese chess with no take-backs and no hints.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.kythanh" target="_blank" rel="noopener noreferrer" aria-label="KyThanh on Google Play">Google Play</a>
+        </article>
+        <article class="game">
+          <a class="art" href="Rollhouse/" tabindex="-1" aria-hidden="true"><img src="Rollhouse/images/banner.webp" width="1024" height="500" loading="lazy" alt=""></a>
+          <div class="info">
+            <img class="icon" src="Rollhouse/images/icon.webp" width="256" height="256" loading="lazy" alt="">
+            <div>
+              <h3><a href="Rollhouse/">Rollhouse</a></h3>
+              <p>Roll, risk it and bank it in an Old West saloon.</p>
+            </div>
+          </div>
+          <a class="get" href="https://play.google.com/store/apps/details?id=com.omagic.rollhouse" target="_blank" rel="noopener noreferrer" aria-label="Rollhouse on Google Play">Google Play</a>
+        </article>
+      </div>
+    </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p>Questions, bug reports or ideas: <a href="mailto:omagicstudio.official@gmail.com">omagicstudio.official@gmail.com</a></p>
+    <p>Each game has its own privacy policy, linked from its page.</p>
+    <small>&copy; 2026 Omagic Studio. All rights reserved. Google Play is a trademark of Google LLC.</small>
+  </div>
+</footer>
+</body>
+</html>
